@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalorije obroka</title>
+<meta name="claude:search" content="Preprost kalkulator kalorij za posamezen obrok ali izdelek. Izbereš živilo iz baze ali vpišeš vrednosti z embalaže, vpišeš gramaže in dobiš skupne kalorije ter beljakovine, ogljikove hidrate in maščobe. Podoben aplikacijam za štetje kalorij.">
+<meta name="theme-color" content="#2e7d32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kalorije">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEf0lEQVR42u2dS24jMQwFbWLOkwDx+eJF7pdFbjSLAbwYzDjtWCL5HqvWhltklyj1Tzq/vL+dAP5FkAJADkAOQA5ADkAOQA5ADkAOQA5ADgDkAOQA5ADkAOQA5ADkAOQA5ADkAEAOQA5ADkAOQA5ADkAOQA5w49fYyL8+Po//+PV6GZii85AlGB5SAV385VguxDRRDOVIc8LeEis5CrWwVMRBjiZO+FmiLUdbLTwUUZVDQgt1RQIzaLNJ5VBMsW4JCcwgCu3K4aGFXAkJzCAuVTlczZCIru+w4q2FxBATmEG8SnJMM6Nt1EGOiF1jzpGcnYMjfc9WzZIj4RwsybtKO33k2JrxTblWbLOeHPuynJBi6cbfx/bt87TM/jmQ5Ty6vnI4vRdu9o57sRxrs9lkHmcTVJDE5iNa4YDlMOd45mR8m/qf/bnHRKRsWFmVuEdP3pPHTT5cbV2skaMkZQv7cclx8/0QHlYKb37f/vNIG16vF9HxpaByLMnUkbNy/ED/+7eD/7C2MX2KR2BGTlAqj3W6XMpuMuPr4zO/jB85qNx3TaFVNo6YUZjNBD8yAwyzmlHeSKf6ESplQ8KMHD/SIjVZMK7btaLHQ1oNOe53tZ5n4n6rJAaX6N+TFM3Y7UdO1NrDSv/qLT2+RPME3eleKnm/087mxYMVjEFTDoOysbV4yMux9aHo8OnR7jz0rRxzlhtvG2nQBWm5mBzTdimYuD7H5E/mDapRkAvaryTHzJ1vGkbNOqREYXS1AsgB1nJwqaI+TrWrHDNnoz1jD/oHsTDngIeR/FY2eUmnscWPygHIAcgByAHIAcgByAFiSN7nSFsoePjjIZnK4fTMRSUWdmoi9go5Jj9f9ahDTEgBOcBbDo9xigXjmJM6RB10O9pfIwcXLNK2sZc98RpdrehWI9Y+p3j4RBqK3UWxeCjmIUS7lJYfoivfcYcUSuXYtBSrSvHYVDYSwteuHP39kL7TE/1zpLv9wL4l/XOi1qgcin7obvbgNiHt5ofHc4NQyZfQ3mm7dxxLi9RqwbgOfgjtRddLjoSNM2v9SDAjM0DDtc9fr5d8RY4clPU5MsRP2x58YVCKe9mfX97fGvb+hZna2l8z25BfDiU/h7xl/Ei+br9ZaMlD50n33YOayrEwZY/2p+TLyKowteVokritlz/SZmgPK3+dg59lcFPe2a68V4focz7WtqTwzk3lsLLppBZm0ymWFnJs6vTJaTUIwXPOsXwiMnB60bdynHrcqprQZkk5crpg2s17AzN6yZFfojvcgG9rRjs5TuMX8Gv1Chk7NRG7jhwn9pVFDvzoH2+7Oce0KUjnbhDkjuhU5TD2o39c3YcVyyGGtc8pIfJRKFUO9RLCmmBk2afNkpVDq4TojobacjRXRH2S5CBHN0tsrr2t5ChXxOyWjKEc+Za43qZzlmOrKBMeDU6R40ldZr5FMFcO+BZWMAbkAOQA5ADkAOQA5ADkAOQA5ADkAEAOQA5ADkAOQA5ADkAOQA5ADkAOAOQA5ADkAOQA5ADkAOQAVX4D/egr2Zes2EcAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEf0lEQVR42u2dS24jMQwFbWLOkwDx+eJF7pdFbjSLAbwYzDjtWCL5HqvWhltklyj1Tzq/vL+dAP5FkAJADkAOQA5ADkAOQA5ADkAOQA5ADgDkAOQA5ADkAOQA5ADkAOQA5ADkAEAOQA5ADkAOQA5ADkAOQA5w49fYyL8+Po//+PV6GZii85AlGB5SAV385VguxDRRDOVIc8LeEis5CrWwVMRBjiZO+FmiLUdbLTwUUZVDQgt1RQIzaLNJ5VBMsW4JCcwgCu3K4aGFXAkJzCAuVTlczZCIru+w4q2FxBATmEG8SnJMM6Nt1EGOiF1jzpGcnYMjfc9WzZIj4RwsybtKO33k2JrxTblWbLOeHPuynJBi6cbfx/bt87TM/jmQ5Ty6vnI4vRdu9o57sRxrs9lkHmcTVJDE5iNa4YDlMOd45mR8m/qf/bnHRKRsWFmVuEdP3pPHTT5cbV2skaMkZQv7cclx8/0QHlYKb37f/vNIG16vF9HxpaByLMnUkbNy/ED/+7eD/7C2MX2KR2BGTlAqj3W6XMpuMuPr4zO/jB85qNx3TaFVNo6YUZjNBD8yAwyzmlHeSKf6ESplQ8KMHD/SIjVZMK7btaLHQ1oNOe53tZ5n4n6rJAaX6N+TFM3Y7UdO1NrDSv/qLT2+RPME3eleKnm/087mxYMVjEFTDoOysbV4yMux9aHo8OnR7jz0rRxzlhtvG2nQBWm5mBzTdimYuD7H5E/mDapRkAvaryTHzJ1vGkbNOqREYXS1AsgB1nJwqaI+TrWrHDNnoz1jD/oHsTDngIeR/FY2eUmnscWPygHIAcgByAHIAcgByAFiSN7nSFsoePjjIZnK4fTMRSUWdmoi9go5Jj9f9ahDTEgBOcBbDo9xigXjmJM6RB10O9pfIwcXLNK2sZc98RpdrehWI9Y+p3j4RBqK3UWxeCjmIUS7lJYfoivfcYcUSuXYtBSrSvHYVDYSwteuHP39kL7TE/1zpLv9wL4l/XOi1qgcin7obvbgNiHt5ofHc4NQyZfQ3mm7dxxLi9RqwbgOfgjtRddLjoSNM2v9SDAjM0DDtc9fr5d8RY4clPU5MsRP2x58YVCKe9mfX97fGvb+hZna2l8z25BfDiU/h7xl/Ei+br9ZaMlD50n33YOayrEwZY/2p+TLyKowteVokritlz/SZmgPK3+dg59lcFPe2a68V4focz7WtqTwzk3lsLLppBZm0ymWFnJs6vTJaTUIwXPOsXwiMnB60bdynHrcqprQZkk5crpg2s17AzN6yZFfojvcgG9rRjs5TuMX8Gv1Chk7NRG7jhwn9pVFDvzoH2+7Oce0KUjnbhDkjuhU5TD2o39c3YcVyyGGtc8pIfJRKFUO9RLCmmBk2afNkpVDq4TojobacjRXRH2S5CBHN0tsrr2t5ChXxOyWjKEc+Za43qZzlmOrKBMeDU6R40ldZr5FMFcO+BZWMAbkAOQA5ADkAOQA5ADkAOQA5ADkAEAOQA5ADkAOQA5ADkAOQA5ADkAOAOQA5ADkAOQA5ADkAOQAVX4D/egr2Zes2EcAAAAASUVORK5CYII=">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6f2;--cd:#fff;--tx:#1a1f19;--mu:#6a7267;--ac:#2e7d32;--bd:#e0e4dc;--bl:#3b82f6;--am:#f59e0b;--pk:#ef4444;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111411;--cd:#1b201a;--tx:#eef2ec;--mu:#9aa396;--ac:#66bb6a;--bd:#2c332b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111411;--cd:#1b201a;--tx:#eef2ec;--mu:#9aa396;--ac:#66bb6a;--bd:#2c332b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Arial,Helvetica,sans-serif}
+[hidden]{display:none!important}
+main{max-width:520px;margin:0 auto;padding:12px 14px 40px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.ctr{text-align:center}.mu{color:var(--mu);font-size:13px}
+.big{font-size:44px;font-weight:bold;color:var(--ac);line-height:1.1}
+.mac{display:flex;justify-content:space-around;margin-top:10px}
+.mac b{display:block;font-size:17px}.mac i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:bold 14px Arial,Helvetica,sans-serif}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input{width:100%;font:16px Arial,Helvetica,sans-serif;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.b{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:bold 16px Arial,Helvetica,sans-serif}
+.b.o{background:none;border:1px solid var(--bd);color:var(--tx)}
+.fd{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:11px 4px;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:15px Arial,Helvetica,sans-serif}
+.it{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}
+.it>div{flex:1}.it>span{font-weight:bold}
+.x{width:32px;height:32px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--mu);font-size:14px}
+h2{font-size:16px;margin:0 0 4px}
+</style>
+</head>
+<body>
+<main>
+<div class="c ctr">
+  <div class="mu">Skupaj v obroku</div>
+  <div class="big"><span id="tk">0</span> <span style="font-size:20px">kcal</span></div>
+  <div class="mac">
+    <div><i style="background:var(--bl)"></i>Beljakovine<b id="tp">0 g</b></div>
+    <div><i style="background:var(--am)"></i>OH<b id="to">0 g</b></div>
+    <div><i style="background:var(--pk)"></i>Maščobe<b id="tm">0 g</b></div>
+  </div>
+</div>
+
+<div class="tabs"><button id="b-db" onclick="tab('db')">Iz baze živil</button><button id="b-pk" onclick="tab('pk')">Z embalaže</button></div>
+
+<section id="s-db">
+  <input id="q" type="search" placeholder="Poišči živilo …" oninput="srch()">
+  <div class="c" style="margin-top:10px;padding:4px 10px"><div id="res"></div></div>
+  <div class="c" id="selp" hidden></div>
+</section>
+
+<section id="s-pk" hidden>
+  <div class="c">
+    <label>Ime izdelka (neobvezno)</label><input id="pn">
+    <div class="g2"><div><label>kcal na 100 g</label><input id="pk" type="number" inputmode="decimal" oninput="pp()"></div><div><label>Količina (g)</label><input id="pg" type="number" inputmode="decimal" oninput="pp()"></div></div>
+    <div class="mu" style="margin-top:10px">Beljakovine, OH in maščobe na 100 g (neobvezno)</div>
+    <div class="g3"><div><label>Belj.</label><input id="pp" type="number" inputmode="decimal" oninput="pp()"></div><div><label>OH</label><input id="po" type="number" inputmode="decimal" oninput="pp()"></div><div><label>Mašč.</label><input id="pm" type="number" inputmode="decimal" oninput="pp()"></div></div>
+    <div id="ppv" style="margin-top:10px;font-weight:bold"></div>
+    <button class="b" onclick="addPk()">Dodaj v obrok</button>
+  </div>
+</section>
+
+<div class="c" id="lst" hidden>
+  <h2>Sestavine obroka</h2><div id="items"></div>
+  <button class="b o" id="clr" onclick="clr()">Počisti obrok</button>
+</div>
+<div class="mu ctr">Vrednosti v bazi so orientacijske. Pri pakiranih izdelkih uporabi podatke z embalaže.</div>
+</main>
+<script>
+const DB="Ovseni kosmiči (suhi)|370|13|60|7;Mleko 2,8 % m.m.|58|3.3|4.7|2.8;Jogurt navaden 3,2 %|62|3.5|4.7|3.2;Skuta pustna|72|12|3.5|0.5;Sir edamec|350|26|0.5|27;Jajce (kuhano)|143|12.5|0.7|9.9;Kruh beli|265|9|49|3.2;Kruh polnozrnat|247|9|41|3.5;Riž (surov)|350|7|78|0.6;Riž (kuhan)|130|2.7|28|0.3;Testenine (surove)|360|12.5|72|1.5;Testenine (kuhane)|158|5.8|31|0.9;Krompir (kuhan)|77|2|17|0.1;Pečen krompir|93|2.5|21|0.1;Piščančje prsi (surove)|110|23|0|1.5;Piščančje prsi (pečene)|165|31|0|3.6;Svinjina pustna (surova)|143|21|0|6;Goveje mleto (surovo)|250|18|0|20;Tuna v lastnem soku|116|26|0|1;Losos (surov)|208|20|0|13;Kranjska klobasa|290|15|1|25;Šunka (prekajena)|110|18|1|4;Jabolko|52|0.3|14|0.2;Banana|89|1.1|23|0.3;Pomaranča (meso)|47|0.9|12|0.1;Jagode|32|0.7|7.7|0.3;Paradižnik|18|0.9|3.9|0.2;Kumara|15|0.7|3.6|0.1;Solata zelena|15|1.4|2.9|0.2;Korenje|41|0.9|10|0.2;Brokoli (kuhan)|35|2.4|7.2|0.4;Fižol (kuhan)|127|8.7|23|0.5;Leča (kuhana)|116|9|20|0.4;Oljčno olje|884|0|0|100;Maslo|717|0.9|0.1|81;Mandlji|579|21|22|50;Orehi|654|15|14|65;Arašidovo maslo|588|25|20|50;Sladkor|387|0|100|0;Med|304|0.3|82|0;Čokolada mlečna|535|7.6|59|30;Pivo|43|0.5|3.6|0;Burek s sirom|300|9|30|16;Štruklji skutini (pečeni)|190|8|22|8;Jota|70|3.5|9|2"
+.split(";").map(s=>{const a=s.split("|");return[a[0],+a[1],+a[2],+a[3],+a[4]]}).sort((a,b)=>a[0].localeCompare(b[0],"sl"));
+const KEY="kalorije_obrok_v1",$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("sl-SI"),fm1=n=>(Math.round(n*10)/10).toLocaleString("sl-SI");
+let L=[],sel=null,armed=false;
+try{const r=localStorage.getItem(KEY);if(r)L=JSON.parse(r)||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+
+function render(){
+  const s=f=>L.reduce((a,x)=>a+x[f],0);
+  $("tk").textContent=fmt(s("k"));$("tp").textContent=fm1(s("p"))+" g";$("to").textContent=fm1(s("o"))+" g";$("tm").textContent=fm1(s("m"))+" g";
+  $("lst").hidden=!L.length;
+  $("items").innerHTML=L.map(x=>`<div class="it"><div>${esc(x.n)}<div class="mu">${fm1(x.g)} g</div></div><span>${fmt(x.k)} kcal</span><button class="x" onclick="del(${x.id})">✕</button></div>`).join("");
+}
+function put(n,g,f){const r=g/100;L.push({id:Date.now()+Math.random(),n,g,k:f[0]*r,p:f[1]*r,o:f[2]*r,m:f[3]*r});save();render();window.scrollTo(0,0)}
+function del(id){L=L.filter(x=>x.id!==id);save();render()}
+function clr(){const b=$("clr");if(!armed){armed=true;b.textContent="Res počistim? Tapni še enkrat";setTimeout(()=>{armed=false;b.textContent="Počisti obrok"},4000);return}L=[];save();armed=false;b.textContent="Počisti obrok";render()}
+function tab(t){["db","pk"].forEach(x=>{$("s-"+x).hidden=x!==t;$("b-"+x).classList.toggle("on",x===t)})}
+
+function srch(){
+  const q=$("q").value.trim().toLowerCase(),r=DB.map((x,i)=>[x,i]).filter(x=>x[0][0].toLowerCase().includes(q)).slice(0,40);
+  $("res").innerHTML=r.length?r.map(x=>`<button class="fd" onclick="pick(${x[1]})"><span>${esc(x[0][0])}</span><span class="mu">${x[0][1]} kcal/100 g</span></button>`).join(""):`<div class="mu" style="padding:10px">Ni zadetkov. Poskusi zavihek „Z embalaže“.</div>`;
+}
+function pick(i){
+  sel=i;const f=DB[i],p=$("selp");p.hidden=false;
+  p.innerHTML=`<b>${esc(f[0])}</b><div class="mu">na 100 g: ${f[1]} kcal · B ${f[2]} g · OH ${f[3]} g · M ${f[4]} g</div><label>Količina (g)</label><input id="g" type="number" inputmode="decimal" value="100" oninput="pv()"><div id="pv" style="margin-top:8px;font-weight:bold"></div><button class="b" onclick="addDb()">Dodaj v obrok</button>`;
+  pv();p.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function pv(){const g=parseFloat($("g").value)||0;$("pv").textContent=fmt(DB[sel][1]*g/100)+" kcal"}
+function addDb(){const g=parseFloat($("g").value);if(!(g>0))return;const f=DB[sel];put(f[0],g,[f[1],f[2],f[3],f[4]]);sel=null;$("selp").hidden=true;$("q").value="";srch()}
+
+const v=i=>parseFloat($(i).value)||0;
+function pp(){$("ppv").textContent=v("pk")>0&&v("pg")>0?fmt(v("pk")*v("pg")/100)+" kcal":""}
+function addPk(){
+  if(!(v("pk")>0&&v("pg")>0)){(v("pk")>0?$("pg"):$("pk")).focus();return}
+  put($("pn").value.trim()||"Izdelek",v("pg"),[v("pk"),v("pp"),v("po"),v("pm")]);
+  ["pn","pk","pg","pp","po","pm"].forEach(i=>$(i).value="");pp();
+}
+tab("db");srch();render();
+</script>
+</body>
+</html>
