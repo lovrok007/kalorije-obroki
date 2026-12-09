@@ -53,12 +53,19 @@ h2{font-size:16px;margin:0 0 4px}
   </div>
 </div>
 
-<div class="tabs"><button id="b-db" onclick="tab('db')">Iz baze živil</button><button id="b-pk" onclick="tab('pk')">Z embalaže</button></div>
+<div class="tabs"><button id="b-db" onclick="tab('db')">Živila</button><button id="b-ds" onclick="tab('ds')">Jedi</button><button id="b-pk" onclick="tab('pk')">Embalaža</button></div>
 
 <section id="s-db">
   <input id="q" type="search" placeholder="Poišči živilo …" oninput="srch()">
   <div class="c" style="margin-top:10px;padding:4px 10px"><div id="res"></div></div>
   <div class="c" id="selp" hidden></div>
+</section>
+
+<section id="s-ds" hidden>
+  <div class="mu" style="margin-bottom:8px">Že pripravljene jedi, brez tehtanja. Vrednosti so okvirne, za povprečno porcijo.</div>
+  <input id="dq" type="search" placeholder="Poišči jed (npr. kaneloni) …" oninput="dsrch()">
+  <div class="c" style="margin-top:10px;padding:4px 10px"><div id="dres"></div></div>
+  <div class="c" id="dsel" hidden></div>
 </section>
 
 <section id="s-pk" hidden>
@@ -76,7 +83,7 @@ h2{font-size:16px;margin:0 0 4px}
   <h2>Sestavine obroka</h2><div id="items"></div>
   <button class="b o" id="clr" onclick="clr()">Počisti obrok</button>
 </div>
-<div class="mu ctr">Vrednosti v bazi so orientacijske. Pri pakiranih izdelkih uporabi podatke z embalaže.</div>
+<div class="mu ctr">Vrednosti so orientacijske. Pri pakiranih izdelkih uporabi podatke z embalaže.</div>
 </main>
 <script>
 const DB="Ovseni kosmiči (suhi)|370|13|60|7;Mleko 2,8 % m.m.|58|3.3|4.7|2.8;Jogurt navaden 3,2 %|62|3.5|4.7|3.2;Skuta pustna|72|12|3.5|0.5;Sir edamec|350|26|0.5|27;Jajce (kuhano)|143|12.5|0.7|9.9;Kruh beli|265|9|49|3.2;Kruh polnozrnat|247|9|41|3.5;Riž (surov)|350|7|78|0.6;Riž (kuhan)|130|2.7|28|0.3;Testenine (surove)|360|12.5|72|1.5;Testenine (kuhane)|158|5.8|31|0.9;Krompir (kuhan)|77|2|17|0.1;Pečen krompir|93|2.5|21|0.1;Piščančje prsi (surove)|110|23|0|1.5;Piščančje prsi (pečene)|165|31|0|3.6;Svinjina pustna (surova)|143|21|0|6;Goveje mleto (surovo)|250|18|0|20;Tuna v lastnem soku|116|26|0|1;Losos (surov)|208|20|0|13;Kranjska klobasa|290|15|1|25;Šunka (prekajena)|110|18|1|4;Jabolko|52|0.3|14|0.2;Banana|89|1.1|23|0.3;Pomaranča (meso)|47|0.9|12|0.1;Jagode|32|0.7|7.7|0.3;Paradižnik|18|0.9|3.9|0.2;Kumara|15|0.7|3.6|0.1;Solata zelena|15|1.4|2.9|0.2;Korenje|41|0.9|10|0.2;Brokoli (kuhan)|35|2.4|7.2|0.4;Fižol (kuhan)|127|8.7|23|0.5;Leča (kuhana)|116|9|20|0.4;Oljčno olje|884|0|0|100;Maslo|717|0.9|0.1|81;Mandlji|579|21|22|50;Orehi|654|15|14|65;Arašidovo maslo|588|25|20|50;Sladkor|387|0|100|0;Med|304|0.3|82|0;Čokolada mlečna|535|7.6|59|30;Pivo|43|0.5|3.6|0;Burek s sirom|300|9|30|16;Štruklji skutini (pečeni)|190|8|22|8;Jota|70|3.5|9|2"
@@ -92,16 +99,16 @@ function render(){
   const s=f=>L.reduce((a,x)=>a+x[f],0);
   $("tk").textContent=fmt(s("k"));$("tp").textContent=fm1(s("p"))+" g";$("to").textContent=fm1(s("o"))+" g";$("tm").textContent=fm1(s("m"))+" g";
   $("lst").hidden=!L.length;
-  $("items").innerHTML=L.map(x=>`<div class="it"><div>${esc(x.n)}<div class="mu">${fm1(x.g)} g</div></div><span>${fmt(x.k)} kcal</span><button class="x" onclick="del(${x.id})">✕</button></div>`).join("");
+  $("items").innerHTML=L.map(x=>`<div class="it"><div>${esc(x.n)}<div class="mu">${x.u||fm1(x.g)+" g"}</div></div><span>${fmt(x.k)} kcal</span><button class="x" onclick="del(${x.id})">✕</button></div>`).join("");
 }
 function put(n,g,f){const r=g/100;L.push({id:Date.now()+Math.random(),n,g,k:f[0]*r,p:f[1]*r,o:f[2]*r,m:f[3]*r});save();render();window.scrollTo(0,0)}
 function del(id){L=L.filter(x=>x.id!==id);save();render()}
 function clr(){const b=$("clr");if(!armed){armed=true;b.textContent="Res počistim? Tapni še enkrat";setTimeout(()=>{armed=false;b.textContent="Počisti obrok"},4000);return}L=[];save();armed=false;b.textContent="Počisti obrok";render()}
-function tab(t){["db","pk"].forEach(x=>{$("s-"+x).hidden=x!==t;$("b-"+x).classList.toggle("on",x===t)})}
+function tab(t){["db","ds","pk"].forEach(x=>{$("s-"+x).hidden=x!==t;$("b-"+x).classList.toggle("on",x===t)})}
 
 function srch(){
   const q=$("q").value.trim().toLowerCase(),r=DB.map((x,i)=>[x,i]).filter(x=>x[0][0].toLowerCase().includes(q)).slice(0,40);
-  $("res").innerHTML=r.length?r.map(x=>`<button class="fd" onclick="pick(${x[1]})"><span>${esc(x[0][0])}</span><span class="mu">${x[0][1]} kcal/100 g</span></button>`).join(""):`<div class="mu" style="padding:10px">Ni zadetkov. Poskusi zavihek „Z embalaže“.</div>`;
+  $("res").innerHTML=r.length?r.map(x=>`<button class="fd" onclick="pick(${x[1]})"><span>${esc(x[0][0])}</span><span class="mu">${x[0][1]} kcal/100 g</span></button>`).join(""):`<div class="mu" style="padding:10px">Ni zadetkov. Poskusi zavihek „Jedi“ ali „Embalaža“.</div>`;
 }
 function pick(i){
   sel=i;const f=DB[i],p=$("selp");p.hidden=false;
@@ -111,6 +118,24 @@ function pick(i){
 function pv(){const g=parseFloat($("g").value)||0;$("pv").textContent=fmt(DB[sel][1]*g/100)+" kcal"}
 function addDb(){const g=parseFloat($("g").value);if(!(g>0))return;const f=DB[sel];put(f[0],g,[f[1],f[2],f[3],f[4]]);sel=null;$("selp").hidden=true;$("q").value="";srch()}
 
+const DS="Kaneloni s skuto in špinačo|1 porcija, 3 kaneloni (~300 g)|430|20|40|20;Kaneloni z mesom|1 porcija, 3 kaneloni (~300 g)|520|28|42|26;Lazanja|1 porcija (~300 g)|540|27|45|28;Špageti bolonjez|1 porcija (~350 g)|620|28|80|20;Špageti carbonara|1 porcija (~300 g)|700|25|75|33;Testenine s paradižnikovo omako|1 porcija (~300 g)|450|15|85|6;Rižota z zelenjavo|1 porcija (~300 g)|420|9|70|11;Riž s piščancem|1 porcija (~350 g)|520|30|65|15;Goveja juha z rezanci|1 skleda (~250 ml)|90|5|10|3;Zelenjavna juha|1 skleda (~250 ml)|60|2|9|2;Kremna juha iz zelenjave|1 skleda (~250 ml)|150|3|14|9;Jota|1 skleda (~350 g)|250|12|30|8;Ričet|1 skleda (~350 g)|330|15|45|9;Goveji golaž|1 porcija (~300 g)|350|28|14|20;Dunajski zrezek|1 zrezek (~150 g)|450|28|18|28;Pečeno piščančje stegno|1 stegno, s kožo|300|28|0|20;Piščančji zrezek na žaru|1 zrezek (~150 g)|240|36|0|10;Čevapčiči|5 kosov (~150 g)|400|28|2|30;Pleskavica|1 kos (~180 g)|480|32|2|38;Hrenovka|1 kos (~100 g)|270|11|2|25;Kranjska klobasa s kislim zeljem|1 porcija (~250 g)|470|22|10|36;Pire krompir|1 porcija (~200 g)|190|4|30|6;Polenta|1 porcija (~200 g)|150|3|32|1;Burek s sirom|1 kos (~250 g)|700|22|70|38;Pica margarita|1 kos (1/4 pice)|270|11|33|10;Pica margarita (cela)|1 pica, 30 cm|1050|42|130|38;Sendvič s šunko in sirom|1 sendvič|350|18|35|15;Hamburger|1 hamburger|500|25|40|26;Ocvrt krompirček|1 srednja porcija (~150 g)|450|5|55|23;Jajčna omleta|2 jajci|220|14|2|17;Jogurt z müslijem|1 skodelica (~200 g)|250|9|38|6;Ovsena kaša z mlekom|1 skleda (~300 g)|300|11|45|8;Mešana solata z oljem|1 skleda|100|2|8|7;Grška solata|1 porcija|250|7|10|21;Štruklji skutini|1 porcija (~200 g)|380|16|44|16;Palačinka z marmelado|1 palačinka|180|4|30|5;Gibanica prekmurska|1 kos (~150 g)|450|12|45|25;Orehova potica|1 kos (~80 g)|280|5|35|13;Krof z marmelado|1 krof|290|5|38|13;Kremšnita|1 kos|400|5|50|21;Jabolčni zavitek|1 kos (~100 g)|220|3|33|9"
+.split(";").map(s=>{const a=s.split("|");return[a[0],a[1],+a[2],+a[3],+a[4],+a[5]]}).sort((a,b)=>a[0].localeCompare(b[0],"sl"));
+let dsel=null;
+function dsrch(){
+  const q=$("dq").value.trim().toLowerCase(),r=DS.map((x,i)=>[x,i]).filter(x=>x[0][0].toLowerCase().includes(q));
+  $("dres").innerHTML=r.length?r.map(x=>`<button class="fd" onclick="dpick(${x[1]})"><div>${esc(x[0][0])}<div class="mu">${esc(x[0][1])}</div></div><span class="mu">${x[0][2]} kcal</span></button>`).join(""):`<div class="mu" style="padding:10px">Ni zadetkov. Poskusi zavihek „Živila“.</div>`;
+}
+function dpick(i){
+  dsel=i;const f=DS[i],p=$("dsel");p.hidden=false;
+  p.innerHTML=`<b>${esc(f[0])}</b><div class="mu">${esc(f[1])} · ${f[2]} kcal · B ${f[3]} g · OH ${f[4]} g · M ${f[5]} g</div><label>Število porcij</label><input id="dn" type="number" inputmode="decimal" step="0.5" value="1" oninput="dpv()"><div id="dpv" style="margin-top:8px;font-weight:bold"></div><button class="b" onclick="addDs()">Dodaj v obrok</button>`;
+  dpv();p.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function dpv(){$("dpv").textContent=fmt(DS[dsel][2]*(parseFloat($("dn").value)||0))+" kcal"}
+function addDs(){
+  const n=parseFloat($("dn").value);if(!(n>0))return;const f=DS[dsel];
+  L.push({id:Date.now()+Math.random(),n:f[0],u:fm1(n)+" × "+f[1].replace(/^1 /,""),g:0,k:f[2]*n,p:f[3]*n,o:f[4]*n,m:f[5]*n});
+  save();render();dsel=null;$("dsel").hidden=true;$("dq").value="";dsrch();window.scrollTo(0,0);
+}
 const v=i=>parseFloat($(i).value)||0;
 function pp(){$("ppv").textContent=v("pk")>0&&v("pg")>0?fmt(v("pk")*v("pg")/100)+" kcal":""}
 function addPk(){
@@ -118,7 +143,7 @@ function addPk(){
   put($("pn").value.trim()||"Izdelek",v("pg"),[v("pk"),v("pp"),v("po"),v("pm")]);
   ["pn","pk","pg","pp","po","pm"].forEach(i=>$(i).value="");pp();
 }
-tab("db");srch();render();
+tab("db");srch();dsrch();render();
 </script>
 </body>
 </html>
